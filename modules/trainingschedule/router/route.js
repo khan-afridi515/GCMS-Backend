@@ -1,0 +1,39 @@
+import express from "express";
+import { requireAccessToken } from "../../Authentication/middleware/auth.js";
+import {
+    createTrainingScheduleController,
+    deleteTrainingScheduleController,
+    getAllTrainingSchedulesController,
+    getTrainingScheduleByIdController,
+    updateTrainingScheduleController,
+} from "../controller/controll.js";
+
+const trainingScheduleRouter = express.Router();
+
+trainingScheduleRouter.post(
+    "/training-schedules",
+    requireAccessToken,
+    createTrainingScheduleController,
+);
+trainingScheduleRouter.get(
+    "/training-schedules",
+    requireAccessToken,
+    getAllTrainingSchedulesController,
+);
+trainingScheduleRouter.get(
+    "/training-schedules/:id",
+    requireAccessToken,
+    getTrainingScheduleByIdController,
+);
+trainingScheduleRouter.patch(
+    "/training-schedules/:id",
+    requireAccessToken,
+    updateTrainingScheduleController,
+);
+trainingScheduleRouter.delete(
+    "/training-schedules/:id",
+    requireAccessToken,
+    deleteTrainingScheduleController,
+);
+
+export default trainingScheduleRouter;
