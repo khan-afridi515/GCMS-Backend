@@ -13,12 +13,18 @@ const facultyRouter = express.Router();
 
 facultyRouter.get("/faculty", requireAccessToken, getAllFacultyController);
 facultyRouter.get("/faculty/:id", requireAccessToken, getFacultyByIdController);
-facultyRouter.delete("/faculty/:id", requireAccessToken,  deleteFacultyController);
-facultyRouter.post("/faculty", uploadFacultyImage, requireAccessToken, createFacultyController);
+facultyRouter.delete("/faculty/:id", requireAccessToken, requireAdmin, deleteFacultyController);
+facultyRouter.post(
+    "/faculty",
+    requireAccessToken,
+    requireAdmin,
+    uploadFacultyImage,
+    createFacultyController,
+);
 facultyRouter.patch(
     "/faculty/:id",
-    // requireAccessToken,
-    // requireAdmin,
+    requireAccessToken,
+    requireAdmin,
     uploadFacultyImage,
     updateFacultyController,
 );

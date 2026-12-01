@@ -4,6 +4,7 @@ import {
     loginController,
     requestPasswordResetController,
     registerController,
+    resendVerificationOTPController,
     resetPasswordController,
     updatePasswordController,
     verifyEmailController,
@@ -13,6 +14,7 @@ const userRouter = express.Router();
 
 userRouter.post('/signup', registerController);
 userRouter.post('/verify-otp', verifyEmailController);
+userRouter.post('/resend-otp', resendVerificationOTPController);
 userRouter.post('/forgot-password', requestPasswordResetController);
 userRouter.post('/reset-password', resetPasswordController);
 userRouter.post('/update-password', updatePasswordController);

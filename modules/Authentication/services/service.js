@@ -64,6 +64,34 @@ const verifyEmailService = async ({ email, otp }) => {
     return verifyUserOTP(email, otp);
 };
 
+const resendVerificationOTPService = async ({ email }) => {
+    const user = await findUserByEmail(email);
+
+    if (!user) {
+        return {
+            success: false,
+            status: 404,
+            message: "User not found.",
+        };
+    }
+
+    if (user.isVerified) {
+        return {
+            success: false,
+            status: 400,
+            message: "Email is already verified.",
+        };
+    }
+
+    await issueAndSendOTP(user, OTP_PURPOSES.EMAIL_VERIFICATION);
+
+    return {
+        success: true,
+        status: 200,
+        message: "A new email verification code has been sent.",
+    };
+};
+
 const requestPasswordResetService = async ({ email }) => {
     const user = await findUserByEmail(email);
 
@@ -245,6 +273,7 @@ const changePasswordService = async ({ userId, currentPassword, newPassword }) =
 export {
     registerService,
     verifyEmailService,
+    resendVerificationOTPService,
     requestPasswordResetService,
     verifyPasswordResetOTPService,
     updatePasswordWithResetTokenService,

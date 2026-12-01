@@ -10,17 +10,17 @@ import {
 const isValidFacultyId = (facultyId) => /^[a-f\d]{24}$/i.test(facultyId);
 
 const facultyFieldsValidation = z.object({
-    name: z.string().trim().min(1, { error: "Name is required." }),
+    name: z.string({error:"faculty name is required"}).trim().min(1, { error: "Name is required." }),
     experience: z.preprocess(
         (value) => typeof value === "string" && value.trim() !== "" ? Number(value) : value,
         z.number({ error: "Experience must be a number." }).min(0, {
             error: "Experience cannot be negative.",
         }),
     ),
-    education: z.string().trim().min(1, { error: "Education is required." }),
-    jobTitle: z.string().trim().min(1, { error: "Job title is required." }),
-    responsibility: z.string().trim().min(1, { error: "Responsibility is required." }),
-    biography: z.string().trim().min(1, { error: "Biography is required." }),
+    education: z.string({error:"faculty education is required"}).trim().min(1, { error: "Education is required." }),
+    jobTitle: z.string({error:"faculty jobtitle is required"}).trim().min(1, { error: "Job title is required." }),
+    responsibility: z.string({error:"faculty responsibility is required"}).trim().min(1, { error: "Responsibility is required." }),
+    biography: z.string({error:"faculty biography is required"}).trim().min(1, { error: "Biography is required." }),
 });
 
 const createFacultyValidation = facultyFieldsValidation;

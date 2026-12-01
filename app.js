@@ -8,6 +8,10 @@ import academicProgramRouter from './modules/academicPrograms/index.js';
 import departmentRouter from './modules/departments/index.js';
 import trainingScheduleRouter from './modules/trainingschedule/index.js';
 import activityRouter from './modules/activities/index.js';
+import achievementRouter from './modules/achievements/index.js';
+import shineStarRouter from './modules/shineStars/index.js';
+import sportsFacilityRouter from './modules/sportsfacilities/index.js';
+import galleryRouter from './modules/gallery/index.js';
 
 
 app.use(express.json());
@@ -27,6 +31,10 @@ app.use('/api/v1', academicProgramRouter)
 app.use('/api/v1', departmentRouter)
 app.use('/api/v1', trainingScheduleRouter)
 app.use('/api/v1', activityRouter)
+app.use('/api/v1', achievementRouter)
+app.use('/api/v1', shineStarRouter)
+app.use('/api/v1', sportsFacilityRouter)
+app.use('/api/v1', galleryRouter)
 
 
 export {

@@ -1,5 +1,5 @@
 import express from "express";
-import { requireAccessToken } from "../../Authentication/middleware/auth.js";
+import { requireAccessToken, requireAdmin } from "../../Authentication/middleware/auth.js";
 import {
     createTrainingScheduleController,
     deleteTrainingScheduleController,
@@ -13,6 +13,7 @@ const trainingScheduleRouter = express.Router();
 trainingScheduleRouter.post(
     "/training-schedules",
     requireAccessToken,
+    requireAdmin,
     createTrainingScheduleController,
 );
 trainingScheduleRouter.get(
@@ -28,11 +29,13 @@ trainingScheduleRouter.get(
 trainingScheduleRouter.patch(
     "/training-schedules/:id",
     requireAccessToken,
+    requireAdmin,
     updateTrainingScheduleController,
 );
 trainingScheduleRouter.delete(
     "/training-schedules/:id",
     requireAccessToken,
+    requireAdmin,
     deleteTrainingScheduleController,
 );
 

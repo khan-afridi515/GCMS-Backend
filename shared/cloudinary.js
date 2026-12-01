@@ -54,6 +54,8 @@ const uploadImage = async (imageBuffer, folder, imageType) => {
 
 const uploadFacultyImage = (imageBuffer) => uploadImage(imageBuffer, "faculty", "faculty");
 const uploadActivityImage = (imageBuffer) => uploadImage(imageBuffer, "activities", "activity");
+const uploadGalleryImage = (imageBuffer) => uploadImage(imageBuffer, "gallery", "gallery");
+const uploadShineStarImage = (imageBuffer) => uploadImage(imageBuffer, "shine-stars", "shine star");
 
 const deleteImage = async (publicId, imageType) => {
     const configuredCloudinary = getConfiguredCloudinary();
@@ -68,10 +70,16 @@ const deleteImage = async (publicId, imageType) => {
 
 const deleteFacultyImage = (publicId) => deleteImage(publicId, "faculty");
 const deleteActivityImage = (publicId) => deleteImage(publicId, "activity");
+const deleteGalleryImage = (publicId) => deleteImage(publicId, "gallery");
+const deleteShineStarImage = (publicId) => deleteImage(publicId, "shine star");
 
 export {
     deleteActivityImage,
     deleteFacultyImage,
+    deleteGalleryImage,
+    deleteShineStarImage,
     uploadActivityImage,
     uploadFacultyImage,
+    uploadGalleryImage,
+    uploadShineStarImage,
 };

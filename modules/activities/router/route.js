@@ -1,5 +1,5 @@
 import express from "express";
-import { requireAccessToken } from "../../Authentication/middleware/auth.js";
+import { requireAccessToken, requireAdmin } from "../../Authentication/middleware/auth.js";
 import {
     createActivityController,
     deleteActivityController,
@@ -16,18 +16,21 @@ activityRouter.get("/activities/:id", requireAccessToken, getActivityByIdControl
 activityRouter.post(
     "/activities",
     requireAccessToken,
+    requireAdmin,
     uploadActivityImage,
     createActivityController,
 );
 activityRouter.patch(
     "/activities/:id",
     requireAccessToken,
+    requireAdmin,
     uploadActivityImage,
     updateActivityController,
 );
 activityRouter.delete(
     "/activities/:id",
     requireAccessToken,
+    requireAdmin,
     deleteActivityController,
 );
 
