@@ -31,7 +31,7 @@ const facultySchema = new mongoose.Schema(
             required: true,
             trim: true,
         },
-        responsibility: {
+        department: {
             type: String,
             required: true,
             trim: true,

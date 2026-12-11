@@ -19,7 +19,7 @@ const facultyFieldsValidation = z.object({
     ),
     education: z.string({error:"faculty education is required"}).trim().min(1, { error: "Education is required." }),
     jobTitle: z.string({error:"faculty jobtitle is required"}).trim().min(1, { error: "Job title is required." }),
-    responsibility: z.string({error:"faculty responsibility is required"}).trim().min(1, { error: "Responsibility is required." }),
+    department: z.string({error:"department responsibility is required"}).trim().min(1, { error: "Responsibility is required." }),
     biography: z.string({error:"faculty biography is required"}).trim().min(1, { error: "Biography is required." }),
 });
 
