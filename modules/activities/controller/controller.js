@@ -13,13 +13,6 @@ import {
 const isValidActivityId = (activityId) => /^[a-f\d]{24}$/i.test(activityId);
 
 const createActivityController = async (req, res) => {
-    if (!req.file) {
-        return res.status(400).json({
-            success: false,
-            message: "Activity image is required.",
-        });
-    }
-
     const result = createActivityValidation.safeParse(req.body);
 
     if (!result.success) {
@@ -30,7 +23,7 @@ const createActivityController = async (req, res) => {
     }
 
     try {
-        const response = await createActivityService(result.data, req.file.buffer);
+        const response = await createActivityService(result.data, req.file?.buffer);
         return res.status(response.status).json(response);
     } catch (error) {
         console.error("Failed to create activity:", error);

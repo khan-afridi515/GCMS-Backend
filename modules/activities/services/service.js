@@ -15,11 +15,15 @@ const createActivityService = async (activityData, imageBuffer) => {
     let uploadedImage;
 
     try{
-        uploadedImage = await uploadActivityImage(imageBuffer);
+        if (imageBuffer) {
+            uploadedImage = await uploadActivityImage(imageBuffer);
+        }
+
         const activity = await createActivity({
             ...activityData,
-            image: uploadedImage.url,
-            imagePublicId: uploadedImage.publicId,
+            ...(uploadedImage
+                ? { image: uploadedImage.url, imagePublicId: uploadedImage.publicId }
+                : {}),
         });
 
         return {

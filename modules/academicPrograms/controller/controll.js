@@ -13,7 +13,10 @@ import {
 const isValidProgramId = (programId) => /^[a-f\d]{24}$/i.test(programId);
 
 const createAcademicProgramController = async (req, res) => {
+    console.log("resbody", req.body);
     const result = createAcademicProgramValidation.safeParse(req.body);
+
+    console.log("result", result);
 
     if (!result.success) {
         return res.status(400).json({
@@ -24,6 +27,8 @@ const createAcademicProgramController = async (req, res) => {
 
     try {
         const response = await createAcademicProgramService(result.data);
+
+        console.log("response", response)
         return res.status(response.status).json(response);
     } catch (error) {
         console.error("Failed to create academic program:", error);
