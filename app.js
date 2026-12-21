@@ -18,7 +18,8 @@ app.use(express.json());
 
 
 app.use(cors({
-    origin : ["https://gcmsadminpanel.vercel.app","http://localhost:5173",]
+    origin : ["https://gcmsadminpanel.vercel.app","http://localhost:5173",],
+    methods : ["GET", "POST", "PATCH", "PUT", "DELETE"]
 }))
 
 
