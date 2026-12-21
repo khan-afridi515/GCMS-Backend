@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { maxLength } from "zod";
 
 const trainingScheduleSchema = new mongoose.Schema(
     {
@@ -8,11 +9,17 @@ const trainingScheduleSchema = new mongoose.Schema(
             trim: true,
             maxlength: 30,
         },
-        time: {
+        startTime: {
             type: String,
             required: true,
             trim: true,
             maxlength: 50,
+        },
+        endTime:{
+            type : String,
+            required:true,
+            trim:true,
+            maxLength:50
         },
         sport: {
             type: String,
