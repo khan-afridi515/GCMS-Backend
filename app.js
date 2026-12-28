@@ -12,6 +12,7 @@ import achievementRouter from './modules/achievements/index.js';
 import shineStarRouter from './modules/shineStars/index.js';
 import sportsFacilityRouter from './modules/sportsfacilities/index.js';
 import galleryRouter from './modules/gallery/index.js';
+import dashboardRouter from './modules/dashboard/index.js';
 
 
 app.use(express.json());
@@ -36,6 +37,7 @@ app.use('/api/v1', achievementRouter)
 app.use('/api/v1', shineStarRouter)
 app.use('/api/v1', sportsFacilityRouter)
 app.use('/api/v1', galleryRouter)
+app.use('/api/v1', dashboardRouter)
 
 
 export {
