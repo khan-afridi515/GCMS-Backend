@@ -11,7 +11,7 @@ import {
 const achievementRouter = express.Router();
 
 achievementRouter.post("/achievements", requireAccessToken, requireAdmin, createAchievementController);
-achievementRouter.get("/achievements", requireAccessToken, getAllAchievementsController);
+achievementRouter.get("/achievements",  getAllAchievementsController);
 achievementRouter.get("/achievements/:id", requireAccessToken, getAchievementByIdController);
 achievementRouter.patch("/achievements/:id", requireAccessToken, requireAdmin, updateAchievementController);
 achievementRouter.delete("/achievements/:id", requireAccessToken, requireAdmin, deleteAchievementController);

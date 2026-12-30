@@ -18,7 +18,7 @@ trainingScheduleRouter.post(
 );
 trainingScheduleRouter.get(
     "/training-schedules",
-    requireAccessToken,
+
     getAllTrainingSchedulesController,
 );
 trainingScheduleRouter.get(

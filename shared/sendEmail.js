@@ -7,9 +7,9 @@ dotenv.config();
 const getOTPContent = (purpose, email, otp) => {
   if (purpose === "email_verification") {
     return {
-      subject: "Verify Your Lumyana Account",
+      subject: "Verify Your GCMS Admin panel Account",
       html: `Dear User,
-             Welcome to Lumyana. Use the verification code below to verify your email address for ${email}:
+             Welcome to GCMS Admin panel. Use the verification code below to verify your email address for ${email}:
 
                                  <b>${otp}</b>
 
@@ -24,7 +24,7 @@ const getOTPContent = (purpose, email, otp) => {
   return {
     subject: "Your OTP for Password Reset",
     html: `Dear User,
-           We received a request to reset the password for your Lumyana account ${email}. Your verification code is:
+           We received a request to reset the password for your GCMS Admin panel account ${email}. Your verification code is:
 
                                <b>${otp}</b>
 
