@@ -11,7 +11,7 @@ import { requireAccessToken, requireAdmin } from "../../Authentication/middlewar
 const academicProgramRouter = express.Router();
 
 academicProgramRouter.post("/programs", requireAccessToken, requireAdmin, createAcademicProgramController);
-academicProgramRouter.get("/programs", requireAccessToken, getAllAcademicProgramsController);
+academicProgramRouter.get("/programs",  getAllAcademicProgramsController);
 academicProgramRouter.get("/programs/:id", requireAccessToken, getAcademicProgramByIdController);
 academicProgramRouter.patch("/programs/:id", requireAccessToken, requireAdmin, updateAcademicProgramController);
 academicProgramRouter.delete("/programs/:id", requireAccessToken, requireAdmin, deleteAcademicProgramController);

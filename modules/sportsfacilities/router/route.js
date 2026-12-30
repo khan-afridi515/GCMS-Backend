@@ -18,7 +18,7 @@ sportsFacilityRouter.post(
 );
 sportsFacilityRouter.get(
     "/sports-facilities",
-    requireAccessToken,
+
     getAllSportsFacilitiesController,
 );
 sportsFacilityRouter.get(

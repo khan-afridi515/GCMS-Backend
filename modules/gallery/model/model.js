@@ -18,6 +18,12 @@ const gallerySchema = new mongoose.Schema(
             trim: true,
             maxlength: 150,
         },
+        ocasion: {
+            type: String,
+            required: true,
+            trim: true,
+            maxlength: 150,
+        },
         category: {
             type: String,
             required: true,

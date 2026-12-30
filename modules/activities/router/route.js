@@ -11,7 +11,7 @@ import { uploadActivityImage } from "../middleware/upload.js";
 
 const activityRouter = express.Router();
 
-activityRouter.get("/activities", requireAccessToken, getAllActivitiesController);
+activityRouter.get("/activities", getAllActivitiesController);
 activityRouter.get("/activities/:id", requireAccessToken, getActivityByIdController);
 activityRouter.post(
     "/activities",

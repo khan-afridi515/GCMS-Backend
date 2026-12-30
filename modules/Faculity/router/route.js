@@ -11,7 +11,7 @@ import { requireAccessToken, requireAdmin } from "../../Authentication/middlewar
 
 const facultyRouter = express.Router();
 
-facultyRouter.get("/faculty", requireAccessToken, getAllFacultyController);
+facultyRouter.get("/faculty",  getAllFacultyController);
 facultyRouter.get("/faculty/:id", requireAccessToken, getFacultyByIdController);
 facultyRouter.delete("/faculty/:id", requireAccessToken, requireAdmin, deleteFacultyController);
 facultyRouter.post(

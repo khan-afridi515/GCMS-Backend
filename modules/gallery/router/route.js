@@ -11,7 +11,7 @@ import { uploadGalleryImage } from "../middleware/upload.js";
 
 const galleryRouter = express.Router();
 
-galleryRouter.get("/gallery", requireAccessToken, getAllGalleryItemsController);
+galleryRouter.get("/gallery", getAllGalleryItemsController);
 galleryRouter.get("/gallery/:id", requireAccessToken, getGalleryItemByIdController);
 galleryRouter.post(
     "/gallery",

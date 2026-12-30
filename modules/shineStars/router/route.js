@@ -18,7 +18,7 @@ shineStarRouter.post(
     uploadShineStarImage,
     createShineStarController,
 );
-shineStarRouter.get("/shine-stars", requireAccessToken, getAllShineStarsController);
+shineStarRouter.get("/shine-stars", getAllShineStarsController);
 shineStarRouter.get("/shine-stars/:id", requireAccessToken, getShineStarByIdController);
 shineStarRouter.patch(
     "/shine-stars/:id",

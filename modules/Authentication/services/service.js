@@ -182,6 +182,7 @@ const updatePasswordWithResetTokenService = async ({ resetToken, newPassword }) 
 const loginService = async ({ email, password }) => {
     const user = await findUserByEmail(email);
 
+
     if (!user || !user.password || !(await bcrypt.compare(password, user.password))) {
         return {
             success: false,
@@ -225,6 +226,7 @@ const loginService = async ({ email, password }) => {
         status: 200,
         message: "Login successful.",
         data: {
+            role : user.role,
             accessToken,
             refreshToken,
             tokenType: "Bearer",

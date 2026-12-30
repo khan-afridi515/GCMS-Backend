@@ -11,7 +11,7 @@ import {
 const departmentRouter = express.Router();
 
 departmentRouter.post("/departments", requireAccessToken, requireAdmin, createDepartmentController);
-departmentRouter.get("/departments", requireAccessToken, getAllDepartmentsController);
+departmentRouter.get("/departments",  getAllDepartmentsController);
 departmentRouter.get("/departments/:id", requireAccessToken, getDepartmentByIdController);
 departmentRouter.patch("/departments/:id", requireAccessToken, requireAdmin, updateDepartmentController);
 departmentRouter.delete("/departments/:id", requireAccessToken, requireAdmin, deleteDepartmentController);
